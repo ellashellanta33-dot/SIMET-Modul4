@@ -1,0 +1,20 @@
+{
+    "lokasi": "Bandung",
+    "prakiraan": [
+        {
+            "hari": "Senin",
+            "suhu": 24,
+            "cuaca": "Cerah"
+        },
+        {
+            "hari": "Selasa",
+            "suhu": 25,
+            "cuaca": "Berawan"
+        },
+        {
+            "hari": "Rabu",
+            "suhu": 26,
+            "cuaca": "Hujan Ringan"
+        }
+    ]
+}

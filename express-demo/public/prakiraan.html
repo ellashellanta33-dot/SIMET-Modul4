@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prakiraan Cuaca</title>
+</head>
+<body>
+
+    <h2>Prakiraan Cuaca 3 Hari</h2>
+    <h3 id="lokasi"></h3>
+
+    <table border="1" cellpadding="10">
+        <thead>
+            <tr>
+                <th>Hari</th>
+                <th>Suhu (°C)</th>
+                <th>Kondisi Cuaca</th>
+            </tr>
+        </thead>
+        <tbody id="tabel-prakiraan">
+        </tbody>
+    </table>
+
+    <script>
+        fetch('/prakiraan.json')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('lokasi').innerText =
+                    'Lokasi: ' + data.lokasi;
+
+                let isiTabel = '';
+
+                data.prakiraan.forEach(item => {
+                    isiTabel += `
+                        <tr>
+                            <td>${item.hari}</td>
+                            <td>${item.suhu}</td>
+                            <td>${item.cuaca}</td>
+                        </tr>
+                    `;
+                });
+
+                document.getElementById('tabel-prakiraan').innerHTML =
+                    isiTabel;
+            })
+            .catch(error => console.error(error));
+    </script>
+
+</body>
+</html>

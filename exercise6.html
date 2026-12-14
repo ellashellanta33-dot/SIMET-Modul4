@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Exercise 6 - Pengantar Bootstrap</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+
+<body class="p-4">
+
+    <h1 class="text-primary">Pengantar Bootstrap</h1>
+
+    <p class="lead">
+        Mengenal komponen dan grid sistem Bootstrap.
+    </p>
+
+    <!-- Grid System -->
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-md-4 bg-light p-3 border">
+                Kolom 1
+            </div>
+
+            <div class="col-md-4 bg-light p-3 border">
+                Kolom 2
+            </div>
+
+            <div class="col-md-4 bg-light p-3 border">
+                Kolom 3
+            </div>
+        </div>
+    </div>
+
+    <!-- Button -->
+    <button class="btn btn-primary mt-3">
+        Tombol Utama
+    </button>
+
+    <button class="btn btn-success mt-3">
+        Tombol Hijau
+    </button>
+
+    <button class="btn btn-danger mt-3">
+        Tombol Merah
+    </button>
+
+    <!-- Card -->
+    <div class="card mt-4" style="width: 18rem;">
+        <div class="card-body">
+
+            <h5 class="card-title">Info Cuaca</h5>
+
+            <p class="card-text">
+                Suhu: 30°C<br>
+                Kelembapan: 70%
+            </p>
+
+            <a href="#" class="btn btn-outline-primary">
+                Selengkapnya
+            </a>
+
+        </div>
+    </div>
+
+    <!-- Alert -->
+    <div class="alert alert-info mt-4" role="alert">
+        Data cuaca berhasil diperbarui.
+    </div>
+
+</body>
+</html>

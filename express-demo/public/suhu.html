@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grafik Suhu 7 Hari</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <h2>Grafik Suhu Selama 7 Hari</h2>
+
+    <canvas id="grafikSuhu"></canvas>
+    
+<script>
+    fetch('/api/suhu-mingguan')
+        .then(response => response.json())
+        .then(data => {
+            const ctx = document.getElementById('grafikSuhu');
+
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: data.hari,
+                    datasets: [{
+                        label: 'Suhu (°C)',
+                        data: data.suhu,
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true
+                }
+            });
+        })
+        .catch(error => console.error(error));
+</script>
+
+</body>
+</html>

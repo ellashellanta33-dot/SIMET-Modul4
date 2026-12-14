@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Grafik Cuaca</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <h2>Grafik Curah Hujan</h2>
+
+    <div style="width: 600px; height: 300px;">
+        <canvas id="myChart"></canvas>
+    </div>
+    <script>
+        fetch('/api/meteorologi')
+            .then(res => res.json())
+            .then(data => {
+
+                var ctx = document.getElementById('myChart');
+
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Hari 1', 'Hari 2', 'Hari 3', 'Hari 4'],
+                datasets: [{
+                    label: 'Curah Hujan (mm)',
+                    data: data.curah_hujan,
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+
+
+            });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Integrasi Cuaca</title>
+</head>
+
+<body>
+
+    <h2>Data Cuaca dari Server</h2>
+
+    <div id="output"></div>
+
+    <script>
+        fetch('/json-cuaca')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('output').innerHTML =
+                    `Lokasi: ${data.lokasi}<br>
+                     Suhu: ${data.suhu} °C<br>
+                     Kelembaban: ${data.kelembaban}%<br>
+                     Cuaca: ${data.cuaca}`;
+            });
+    </script>
+
+</body>
+</html>
